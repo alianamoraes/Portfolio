@@ -1,0 +1,307 @@
+@import "tailwindcss";
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #0a0a0a;
+    color: #f0ede8;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #d4682a;
+    color: #0a0a0a;
+  }
+
+  :focus-visible {
+    outline: 2px solid #d4682a;
+    outline-offset: 3px;
+  }
+}
+
+@layer utilities {
+
+  /* ---- TIPOGRAFIA ---- */
+  .font-display {
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .text-cream  { color: #f0ede8; }
+  .text-muted  { color: rgba(240, 237, 232, 0.4); }
+  .text-mid    { color: rgba(240, 237, 232, 0.65); }
+  .text-accent { color: #d4682a; }
+
+  .bg-dark  { background-color: #0a0a0a; }
+  .bg-light { background-color: #f0ede8; }
+
+  .label-text {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+
+  /* ---- LINK UNDERLINE ---- */
+  .link-underline {
+    position: relative;
+    text-decoration: none;
+  }
+  .link-underline::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background-color: #d4682a;
+    transition: width 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .link-underline:hover::after {
+    width: 100%;
+  }
+
+  /* ---- MENU MOBILE ---- */
+  .mobile-nav {
+    position: fixed;
+    inset: 0;
+    z-index: 49;
+    background-color: #0a0a0a;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 1.25rem; /* Reduzido de 2.5rem */
+    transform: translateX(-100%);
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+      visibility 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .mobile-nav.open {
+    transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
+  }
+  @media (min-width: 768px) {
+    .mobile-nav,
+    .mobile-nav.open {
+      display: none !important;
+    }
+  }
+
+  /* ---- SETA GAME-INSPIRED ---- */
+  .arrow-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    position: relative;
+  }
+  .arrow-link .arrow-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border: 1px solid rgba(212, 104, 42, 0.3);
+    border-radius: 2px;
+    transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    color: #d4682a;
+    font-size: 0.75rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .arrow-link .arrow-icon::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: #d4682a;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    z-index: 0;
+  }
+  .arrow-link:hover .arrow-icon::before,
+  .arrow-link:focus-visible .arrow-icon::before {
+    transform: scaleX(1);
+  }
+  .arrow-link:hover .arrow-icon,
+  .arrow-link:focus-visible .arrow-icon {
+    border-color: #d4682a;
+    color: #0a0a0a;
+  }
+  .arrow-link .arrow-icon svg {
+    position: relative;
+    z-index: 1;
+    transition: transform 0.3s ease;
+  }
+  .arrow-link:hover .arrow-icon svg,
+  .arrow-link:focus-visible .arrow-icon svg {
+    transform: translateX(2px);
+  }
+
+  /* ---- THIN LINE ACCENT ---- */
+  .line-accent {
+    height: 1px;
+    background: linear-gradient(90deg, #d4682a 0%, rgba(212,104,42,0) 100%);
+  }
+
+  /* ---- DOT MARKER ---- */
+  .dot-accent {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background-color: #d4682a;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  /* ---- PROJECT HOVER CROSSHAIR (subtle game touch) ---- */
+  .project-hover-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    background: rgba(10, 10, 10, 0.5);
+    pointer-events: none;
+  }
+  .project-hover-overlay .crosshair {
+    width: 48px;
+    height: 48px;
+    position: relative;
+  }
+  .project-hover-overlay .crosshair::before,
+  .project-hover-overlay .crosshair::after {
+    content: '';
+    position: absolute;
+    background: #d4682a;
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .project-hover-overlay .crosshair::before {
+    width: 1px;
+    height: 100%;
+    left: 50%;
+    top: 0;
+    transform: scaleY(0);
+  }
+  .project-hover-overlay .crosshair::after {
+    width: 100%;
+    height: 1px;
+    top: 50%;
+    left: 0;
+    transform: scaleX(0);
+  }
+  .project-hover-overlay .crosshair-dot {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    border: 1px solid #d4682a;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform 0.3s ease 0.1s;
+  }
+  .group:hover .project-hover-overlay,
+  .group:focus-within .project-hover-overlay {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .group:hover .crosshair::before,
+  .group:focus-within .crosshair::before {
+    transform: scaleY(1);
+  }
+  .group:hover .crosshair::after,
+  .group:focus-within .crosshair::after {
+    transform: scaleX(1);
+  }
+  .group:hover .crosshair-dot,
+  .group:focus-within .crosshair-dot {
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  /* ---- CORNER BRACKETS (game HUD feel) ---- */
+  .corner-brackets {
+    position: relative;
+  }
+  .corner-brackets::before,
+  .corner-brackets::after {
+    content: '';
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-color: rgba(212, 104, 42, 0.3);
+    border-style: solid;
+    transition: border-color 0.3s ease;
+    pointer-events: none;
+  }
+  .corner-brackets::before {
+    top: -4px;
+    left: -4px;
+    border-width: 1px 0 0 1px;
+  }
+  .corner-brackets::after {
+    bottom: -4px;
+    right: -4px;
+    border-width: 0 1px 1px 0;
+  }
+  .corner-brackets:hover::before,
+  .corner-brackets:hover::after {
+    border-color: #d4682a;
+  }
+
+  /* ---- REDUCED MOTION ---- */
+  @media (prefers-reduced-motion: reduce) {
+    .mobile-nav {
+      transition: visibility 0.1s;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.15s !important;
+    }
+  }
+
+  /* ---- TOUCH TARGETS ---- */
+  @media (max-width: 768px) {
+    nav a, header a, footer a, header button, footer button {
+      min-height: 44px;
+      min-width: 44px;
+    }
+  }
+
+  /* ---- SR-ONLY (acessibilidade) ---- */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+
+  /* ---- SCROLLBAR ---- */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: #0a0a0a; }
+  ::-webkit-scrollbar-thumb { background: rgba(212, 104, 42, 0.3); border-radius: 2px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(212, 104, 42, 0.6); }
+}
