@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useInView } from '../hooks/useInView';
 import { useLang } from '../hooks/useLang';
 import { projects } from '../data/projects';
+import Tilt3D from '../components/Tilt3D';
 
 function ProjectImage({ project }: { project: typeof projects[0] }) {
   const [loaded, setLoaded] = useState(false);
@@ -40,10 +41,12 @@ function ProjectCard({ project, index }: { project: typeof projects[0]; index: n
   const isEven = index % 2 === 0;
   return (
     <article ref={ref} className={`flex flex-col group ${!isEven ? 'md:mt-32' : ''}`} style={{ opacity: inView ? 1 : 0, transform: inView ? 'translateY(0)' : 'translateY(40px)', transition: 'opacity 0.9s ease, transform 0.9s ease' }}>
-      <Link to={`/projetos/${project.slug}`} className="block w-full mb-6 overflow-hidden relative corner-brackets" style={{ aspectRatio: '4/3' }}>
-        <div className="w-full h-full transition-transform duration-700 group-hover:scale-[1.03]"><ProjectImage project={project} /></div>
-        <div className="project-hover-overlay"><div className="crosshair"><div className="crosshair-dot"></div></div></div>
-      </Link>
+      <Tilt3D className="block w-full mb-6 overflow-hidden relative corner-brackets" style={{ aspectRatio: '4/3' }}>
+        <Link to={`/projetos/${project.slug}`} className="w-full h-full block">
+          <div className="w-full h-full transition-transform duration-700 group-hover:scale-[1.03]"><ProjectImage project={project} /></div>
+          <div className="project-hover-overlay"><div className="crosshair"><div className="crosshair-dot"></div></div></div>
+        </Link>
+      </Tilt3D>
       <div className="flex items-center justify-between gap-4 mb-3 pb-3 border-b border-[rgba(212,104,42,0.15)]">
         <h2 className="font-display text-2xl md:text-3xl text-cream font-light">{project.name}</h2>
         <div className="flex items-center gap-2"><span className="dot-accent" aria-hidden="true" style={{ opacity: 0.5 }}></span><span className="label-text text-muted">{project.category}</span></div>

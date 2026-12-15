@@ -27,6 +27,8 @@ export default function Footer() {
             <div className="flex flex-col sm:flex-row gap-x-8 gap-y-3 md:items-end">
               <a href="mailto:contato.alianamoraes@gmail.com" className="label-text hover:text-accent transition-colors"><span className="link-underline">contato.alianamoraes@gmail.com</span></a>
               <a href="https://github.com/alianamoraes" target="_blank" rel="noopener noreferrer" className="label-text hover:text-accent transition-colors flex items-center gap-2"><span className="link-underline">GitHub</span><span>↗</span></a>
+              <a href="https://www.linkedin.com/in/aliana-moraes/" target="_blank" rel="noopener noreferrer" className="label-text hover:text-accent transition-colors flex items-center gap-2"><span className="link-underline">LinkedIn</span><span>↗</span></a>
+              <a href="https://www.instagram.com/alianahuh" target="_blank" rel="noopener noreferrer" className="label-text hover:text-accent transition-colors flex items-center gap-2"><span className="link-underline">Instagram</span><span>↗</span></a>
             </div>
           </div>
         </div>

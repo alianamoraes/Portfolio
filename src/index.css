@@ -71,34 +71,277 @@
     width: 100%;
   }
 
-  /* ---- MENU MOBILE ---- */
-  .mobile-nav {
+  /* ---- ZAYLA INSPIRED MENU ---- */
+  .menu-full-overlay {
     position: fixed;
     inset: 0;
-    z-index: 49;
-    background-color: #0a0a0a;
+    z-index: 230;
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    padding: 8px;
+    background: rgba(0, 0, 0, 0.12);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.35s ease, visibility 0.35s ease, background-color 0.35s ease;
+  }
+  .menu-full-overlay.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    background: rgba(0, 0, 0, 0.2);
+  }
+
+  .menu-panel {
+    position: relative;
+    width: 100%;
+    height: clamp(360px, 56vh, 560px);
+    max-height: calc(100dvh - 16px);
+    min-height: min(360px, calc(100dvh - 16px));
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid rgba(240, 237, 232, 0.06);
+    border-radius: 9px;
+    background:
+      radial-gradient(ellipse 36% 78% at 50% 56%, rgba(111, 47, 25, 0.38), transparent 74%),
+      linear-gradient(112deg, rgba(17, 17, 17, 0.985), rgba(14, 14, 14, 0.97));
+    box-shadow: 0 28px 90px rgba(0, 0, 0, 0.28);
+    transform: translateY(-14px);
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .menu-full-overlay.open .menu-panel {
+    transform: translateY(0);
+  }
+
+  .menu-panel-top {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: start;
+    flex: 0 0 66px;
+    padding: 12px clamp(16px, 3vw, 40px) 0;
+  }
+
+  .menu-close-btn {
+    grid-column: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #f0ede8;
+    transition: color 0.25s ease;
+  }
+  .menu-close-btn:hover,
+  .menu-close-btn:focus-visible {
+    color: #d4682a;
+  }
+
+  .menu-panel-contact {
+    position: absolute;
+    top: 18px;
+    right: clamp(170px, 22vw, 270px);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    line-height: 1;
+    text-transform: uppercase;
+    color: rgba(240, 237, 232, 0.88);
+    transition: color 0.25s ease;
+  }
+  .menu-panel-contact:hover,
+  .menu-panel-contact:focus-visible {
+    color: #d4682a;
+  }
+
+  .menu-panel-nav {
+    flex: 1 1 auto;
+    min-height: 0;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: flex-start;
-    padding: 1.25rem; /* Reduzido de 2.5rem */
-    transform: translateX(-100%);
-    visibility: hidden;
-    pointer-events: none;
-    transition:
-      transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-      visibility 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    align-items: center;
+    gap: clamp(0px, 0.5vh, 5px);
+    padding: 0 16px 6px;
   }
-  .mobile-nav.open {
-    transform: translateX(0);
-    visibility: visible;
-    pointer-events: auto;
+  .menu-item-wrap {
+    overflow: hidden;
+    max-width: 100%;
   }
+  .menu-link-zayla {
+    display: block;
+    max-width: 100%;
+    padding: 1px 0;
+    color: #f0ede8;
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(1.3rem, 2.6vw, 2.35rem);
+    font-weight: 600;
+    line-height: 1.02;
+    letter-spacing: -0.055em;
+    text-align: center;
+    text-transform: uppercase;
+    transition: color 0.25s ease, transform 0.48s cubic-bezier(0.16, 1, 0.3, 1);
+    transform: translateY(110%);
+  }
+  .menu-full-overlay.open .menu-link-zayla {
+    transform: translateY(0);
+  }
+  .menu-link-zayla:hover,
+  .menu-link-zayla:focus-visible {
+    color: #d4682a;
+  }
+
+  .menu-panel-footer {
+    flex: 0 0 auto;
+    min-height: 52px;
+    margin: 0 clamp(16px, 3vw, 40px);
+    padding: 11px 0 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    border-top: 1px solid rgba(240, 237, 232, 0.12);
+  }
+  .menu-socials {
+    display: flex;
+    align-items: center;
+    gap: clamp(14px, 2vw, 28px);
+  }
+  .menu-social-link,
+  .menu-copyright {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(240, 237, 232, 0.58);
+  }
+  .menu-social-link:hover,
+  .menu-social-link:focus-visible {
+    color: #d4682a;
+  }
+
+  /* Burger Button Refined (Mobile Only via Tailwind classes) */
+  .z-burger {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    z-index: 260;
+    border: 1px solid rgba(212, 104, 42, 0.2);
+    border-radius: 50%;
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+  }
+  .z-burger:hover {
+    border-color: #d4682a;
+    background: rgba(212, 104, 42, 0.05);
+  }
+  /* Three symmetric lines, perfectly centered in the 44px circle */
+  .z-burger span {
+    display: block;
+    width: 18px;
+    height: 1.5px;
+    border-radius: 2px;
+    background-color: #f0ede8;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease, background-color 0.25s ease;
+  }
+  .z-burger span:nth-child(2) {
+    margin: 5px 0;
+  }
+  .z-burger.open span:nth-child(1) {
+    transform: translateY(6.5px) rotate(45deg);
+    background-color: #d4682a;
+  }
+  .z-burger.open span:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  .z-burger.open span:nth-child(3) {
+    transform: translateY(-6.5px) rotate(-45deg);
+    background-color: #d4682a;
+  }
+  .z-burger.open {
+    border-color: #d4682a;
+  }
+
+  /* Garantir que o sanduíche NUNCA apareça no desktop */
   @media (min-width: 768px) {
-    .mobile-nav,
-    .mobile-nav.open {
+    .z-burger {
       display: none !important;
     }
+  }
+
+  @media (max-width: 767px) {
+    .menu-full-overlay {
+      padding: 6px;
+    }
+    .menu-panel {
+      height: min(68dvh, 560px);
+      min-height: min(360px, calc(100dvh - 12px));
+    }
+    .menu-panel-top {
+      flex-basis: 62px;
+      padding-top: 12px;
+    }
+    .menu-panel-contact {
+      display: none;
+    }
+    .menu-panel-nav {
+      gap: 3px;
+      padding-bottom: 8px;
+    }
+    .menu-link-zayla {
+      font-size: clamp(1.22rem, 5.7vw, 1.65rem);
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+    }
+    .menu-panel-footer {
+      min-height: 50px;
+      margin: 0 16px;
+      padding: 10px 0 12px;
+      gap: 8px;
+    }
+    .menu-socials {
+      gap: 12px;
+    }
+    .menu-social-link,
+    .menu-copyright {
+      font-size: 0.5rem;
+      letter-spacing: 0.07em;
+    }
+  }
+
+  /* ---- HEADER THEMES (Light/Dark) ---- */
+  .header-light {
+    color: #0a0a0a !important;
+  }
+  .header-light .label-text {
+    color: #0a0a0a !important;
+  }
+  .header-light .dot-accent {
+    background-color: #d4682a !important;
+  }
+  .header-light a, 
+  .header-light button:not(.z-burger) {
+    color: #0a0a0a !important;
+  }
+  .header-light .link-underline::after {
+    background-color: #d4682a !important;
+  }
+  .header-light .z-burger span {
+    background-color: #0a0a0a !important;
+  }
+  .header-light .z-burger {
+    border-color: rgba(10, 10, 10, 0.2) !important;
+  }
+  .header-light img[alt*="marca tipográfica"] {
+    filter: invert(1) brightness(0.1);
+  }
+  img[alt*="marca tipográfica"] {
+    transition: filter 0.5s ease;
   }
 
   /* ---- SETA GAME-INSPIRED ---- */
@@ -167,7 +410,7 @@
     flex-shrink: 0;
   }
 
-  /* ---- PROJECT HOVER CROSSHAIR (subtle game touch) ---- */
+  /* ---- PROJECT HOVER CROSSHAIR ---- */
   .project-hover-overlay {
     position: absolute;
     inset: 0;
@@ -234,7 +477,7 @@
     transform: translate(-50%, -50%) scale(1);
   }
 
-  /* ---- CORNER BRACKETS (game HUD feel) ---- */
+  /* ---- CORNER BRACKETS ---- */
   .corner-brackets {
     position: relative;
   }
@@ -264,29 +507,61 @@
     border-color: #d4682a;
   }
 
-  /* ---- REDUCED MOTION ---- */
-  @media (prefers-reduced-motion: reduce) {
-    .mobile-nav {
-      transition: visibility 0.1s;
-    }
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.15s !important;
-    }
+  /* ---- 3D CAROUSEL ---- */
+  .perspective-1200 {
+    perspective: 1200px;
+  }
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 
-  /* ---- TOUCH TARGETS ---- */
-  @media (max-width: 768px) {
-    nav a, header a, footer a, header button, footer button {
-      min-height: 44px;
-      min-width: 44px;
-    }
+  .photo-thumbnail {
+    position: relative;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border: 1px solid rgba(240, 237, 232, 0.12);
+    background: #171411;
+    cursor: pointer;
+    transition: border-color 0.25s ease, opacity 0.25s ease, transform 0.25s ease;
+  }
+  .photo-thumbnail img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease, opacity 0.25s ease;
+  }
+  .photo-thumbnail span {
+    position: absolute;
+    right: 5px;
+    bottom: 4px;
+    padding: 2px 4px;
+    color: #f0ede8;
+    background: rgba(10, 10, 10, 0.58);
+    font: 500 0.52rem/1 'Inter', sans-serif;
+    letter-spacing: 0.08em;
+  }
+  .photo-thumbnail:hover img,
+  .photo-thumbnail:focus-visible img {
+    transform: scale(1.06);
+  }
+  .photo-thumbnail.selected {
+    border-color: #d4682a;
+    box-shadow: 0 0 0 1px rgba(212, 104, 42, 0.25);
+  }
+  .photo-thumbnail.selected span {
+    color: #0a0a0a;
+    background: #d4682a;
   }
 
-  /* ---- SR-ONLY (acessibilidade) ---- */
+  /* ---- SR-ONLY ---- */
   .sr-only {
     position: absolute;
     width: 1px;
@@ -297,6 +572,18 @@
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
     border-width: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .menu-full-overlay,
+    .menu-panel,
+    .menu-link-zayla,
+    .menu-close-rule,
+    .z-burger span,
+    .photo-thumbnail,
+    .photo-thumbnail img {
+      transition-duration: 0.01ms !important;
+    }
   }
 
   /* ---- SCROLLBAR ---- */
